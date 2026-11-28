@@ -19,7 +19,8 @@
                 @if ($item->category)<span class="badge text-bg-success">{{ $item->category->name }}</span>@endif
                 @if ($status)<span class="badge text-bg-{{ $status[1] }}">{{ $status[0] }}</span>@endif
             </div>
-            <h1 class="fw-bold">{{ $item->title }}</h1>
+            <div class="small fw-semibold text-success mb-1"><i class="bi {{ config("icons")["site." . $res . ".index"] ?? "bi-collection" }} me-1"></i>{{ $label }}</div>
+<h1 class="fw-bold">{{ $item->title }}</h1>
             <div class="text-muted small mb-3">
                 @if ($item->published_at)<i class="bi bi-calendar3"></i> {{ $item->published_at->format('d M Y') }}@endif
                 @if ($res === 'articles')

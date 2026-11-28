@@ -12,7 +12,8 @@
     <div class="row g-4">
         <div class="col-12 col-lg-8">
             @if ($item->category)<span class="badge text-bg-success mb-2">{{ $item->category->name }}</span>@endif
-            <h1 class="fw-bold">{{ $item->title }}</h1>
+            <div class="small fw-semibold text-success mb-1"><i class="bi {{ config("icons")["site." . $res . ".index"] ?? "bi-collection" }} me-1"></i>{{ $label }}</div>
+<h1 class="fw-bold">{{ $item->title }}</h1>
 
             @if ($res === 'photos')
                 <img src="{{ $imageUrl }}" alt="{{ $item->alt_text ?: $item->title }}" class="img-fluid rounded mb-3 w-100">

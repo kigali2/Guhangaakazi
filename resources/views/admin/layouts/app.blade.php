@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>@yield("title", "Dashboard") | GuhangaAkazi Admin</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 @vite(["resources/scss/app.scss", "resources/js/app.js"])
 </head>
 <body class="bg-light">
@@ -12,11 +14,11 @@
 <aside class="offcanvas-lg offcanvas-start admin-sidebar text-white" tabindex="-1" id="sidebar">
 <div class="offcanvas-header d-lg-none"><h5 class="offcanvas-title">GuhangaAkazi</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="Close"></button></div>
 <div class="offcanvas-body flex-column p-3">
-<div class="d-none d-lg-block fs-5 fw-bold mb-3">GuhangaAkazi</div>
+<div class="d-none d-lg-flex align-items-center gap-2 fs-5 fw-bold mb-3">@include("public.partials.logo", ["size" => 32])<span>Guhanga<span class="text-warning">Akazi</span></span></div>
 <ul class="nav nav-pills flex-column gap-1 mb-3">
 @foreach (config("adminnav") as $item)
 @if (Route::has($item[1]))
-<li><a class="nav-link {{ request()->routeIs($item[1]) ? "active" : "" }}" href="{{ route($item[1]) }}">{{ $item[0] }}</a></li>
+<li><a class="nav-link {{ request()->routeIs($item[1]) ? "active" : "" }}" href="{{ route($item[1]) }}"><i class="bi {{ $item[2] ?? "bi-circle" }} me-2"></i>{{ $item[0] }}</a></li>
 @else
 <li><span class="nav-link disabled">{{ $item[0] }} <span class="badge text-bg-secondary ms-1">Soon</span></span></li>
 @endif

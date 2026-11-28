@@ -2,7 +2,7 @@
 @section('title', $label)
 @section('description', $intro)
 @section('content')
-<section class="page-banner"><div class="container"><h1 class="fw-bold mb-1">{{ $label }}</h1><p class="mb-0">{{ $intro }}</p></div></section>
+<section class="page-banner"><div class="container"><h1 class="fw-bold mb-1"><i class="bi {{ config("icons")["site." . $res . ".index"] ?? "bi-collection" }} me-2"></i>{{ $label }}</h1><p class="mb-0">{{ $intro }}</p></div></section>
 <div class="container py-4 py-lg-5">
 
     <div class="row g-4">

@@ -43,7 +43,7 @@
     <section class="py-5 {{ $loop->even ? 'bg-white' : '' }}">
         <div class="container">
             <div class="d-flex justify-content-between align-items-end mb-4 gap-2">
-                <h2 class="h3 fw-bold mb-0">{{ $s['title'] }}</h2>
+                <h2 class="h3 fw-bold mb-0"><i class="bi {{ $s["cards"]->first()["icon"] ?? "bi-stars" }} text-success me-2"></i>{{ $s["title"] }}</h2>
                 <a href="{{ $s['link'] }}" class="btn btn-outline-primary btn-sm">{{ $s['linkLabel'] }}</a>
             </div>
             <div class="row g-4">
@@ -57,7 +57,7 @@
 
 <section class="py-5 bg-white">
     <div class="container">
-        <h2 class="h3 fw-bold text-center mb-2">Why {{ config('site.name') }}?</h2>
+        <h2 class="h3 fw-bold text-center mb-2"><i class="bi bi-award-fill text-success me-2"></i>Why {{ config("site.name") }}?</h2>
         <p class="text-center text-muted col-lg-8 mx-auto mb-4">{{ config('site.pages.mission') }}</p>
         <div class="row g-4">
             @foreach (config('site.why') as $w)

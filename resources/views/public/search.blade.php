@@ -4,7 +4,7 @@
 @section('content')
 <section class="page-banner">
     <div class="container">
-        <h1 class="fw-bold mb-1">{{ $term !== '' ? 'Results for "' . $term . '"' : 'Search' }}</h1>
+        <h1 class="fw-bold mb-1"><i class="bi bi-search me-2"></i>{{ $term !== '' ? 'Results for "' . $term . '"' : 'Search' }}</h1>
         @if ($term !== '')<p class="mb-0">{{ $total }} {{ $total === 1 ? 'result' : 'results' }} found</p>@endif
     </div>
 </section>

@@ -116,3 +116,8 @@ $warning: #e8a317;
         overflow-y: visible;
     }
 }
+
+.navbar-brand { letter-spacing: 0.2px; }
+.page-banner h1 > i { color: #e8a317; }
+.site-footer .list-unstyled i { color: #e8a317; }
+.admin-sidebar .nav-link i { width: 1.4rem; display: inline-block; text-align: center; }

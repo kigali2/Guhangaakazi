@@ -1,7 +1,7 @@
 @extends('admin.layouts.app')
 @section('title', 'Admin Profile')
 @section('content')
-<h1 class="h4 mb-3">Admin Profile</h1>
+<div class="dash-hero p-4 mb-4 d-flex align-items-center gap-3 flex-wrap">@if ($avatar)<img src="{{ $avatar }}" alt="" class="rounded-circle border border-3 border-white" width="88" height="88" style="object-fit:cover">@else<div class="avatar-ph lg">{{ strtoupper(mb_substr($user->name, 0, 1)) }}</div>@endif<div><h1 class="h3 fw-bold mb-1">{{ $user->name }}</h1><div class="opacity-75 text-break">{{ $user->email }}</div><div class="mt-2 d-flex flex-wrap gap-2"><span class="badge text-bg-warning"><i class="bi bi-shield-check me-1"></i>Administrator</span><span class="badge bg-light text-dark"><i class="bi bi-calendar3 me-1"></i>Member since {{ $user->created_at?->format("M Y") }}</span><span class="badge bg-light text-dark"><i class="bi bi-box-arrow-in-right me-1"></i>{{ number_format($loginCount) }} sign-ins</span></div></div></div>
 @if ($errors->any())
     <div class="alert alert-danger">{{ $errors->first() }}</div>
 @endif
@@ -46,7 +46,7 @@
             <button class="btn btn-primary">Save profile</button>
         </div></form>
 
-        <form method="POST" action="{{ route('admin.profile.password') }}" class="card border-0 shadow-sm"><div class="card-body">
+        <form id="password" method="POST" action="{{ route("admin.profile.password") }}" class="card border-0 shadow-sm"><div class="card-body">
             @csrf
             @method('PUT')
             <h2 class="h6 mb-3">Change password</h2>

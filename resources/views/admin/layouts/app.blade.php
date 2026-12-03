@@ -31,13 +31,7 @@
 <header class="navbar bg-white border-bottom px-3 sticky-top">
 <button class="btn btn-outline-secondary d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-label="Open menu">Menu</button>
 <span class="fw-semibold d-none d-lg-inline">@yield("title", "Dashboard")</span>
-<div class="dropdown ms-auto">
-<button class="btn btn-light dropdown-toggle" data-bs-toggle="dropdown">@if (auth()->user()->profile_image_key)<img src="{{ \App\Support\R2::url(auth()->user()->profile_image_key) }}" alt="" class="rounded-circle me-1" width="24" height="24" style="object-fit:cover">@endif{{ auth()->user()->name }}</button>
-<ul class="dropdown-menu dropdown-menu-end">
-<li><span class="dropdown-item-text small text-muted">{{ auth()->user()->email }}</span></li>
-<li><hr class="dropdown-divider"></li>
-<li><form method="POST" action="{{ route("admin.logout") }}">@csrf<button class="dropdown-item">Sign Out</button></form></li>
-</ul></div></header>
+@include("admin.partials.profile-menu")</header>
 <main class="p-3 p-lg-4">
 @if (session("success"))
 <div class="alert alert-success">{{ session("success") }}</div>
